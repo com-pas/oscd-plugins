@@ -62531,7 +62531,7 @@ class cA extends nI(
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      padding: 8px 6px 16px;
+      padding: 8px 6px 8px;
       gap: 12px;
       background-color: var(--md-sys-color-surface);
     }
