@@ -1,0 +1,12 @@
+oscd-subscriber-databinding
+Copyright 2025 OMICRON electronics GmbH
+
+This application is based on the OpenSCD subscriber data binding plugin
+release v0.0.5
+(https://github.com/OMICRONEnergyOSS/oscd-editor-subscriber-databinding/releases/tag/oscd-editor-subscriber-databinding-v0.0.5),
+licensed under the Apache License, Version 2.0. See LICENSE in this directory.
+
+Report binding from that release is kept. Upstream removed it in v0.0.6.
+The Inputs reuse fix from v0.0.6
+(https://github.com/OMICRONEnergyOSS/oscd-editor-subscriber-databinding/commit/19ab987)
+is included. UI libraries and theme colors follow v0.0.7.

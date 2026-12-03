@@ -15,6 +15,9 @@ Open http://localhost:4201 (or the next free port Vite prints).
 | `pnpm run run:oscd-publisher` | Auto | Standalone Lit publisher and the theme/document playground |
 | `pnpm run preview:oscd-publisher` | Manual | Production `index.js` (Lit bundle) |
 | `pnpm run build:oscd-publisher` | — | `dist/apps/oscd-publisher/index.js` for OpenSCD |
+| `pnpm run run:oscd-subscriber-databinding` | Auto | Standalone Lit subscriber data binding and the theme/document playground |
+| `pnpm run preview:oscd-subscriber-databinding` | Manual | Production `index.js` (Lit bundle) |
+| `pnpm run build:oscd-subscriber-databinding` | — | `dist/apps/oscd-subscriber-databinding/index.js` for OpenSCD |
 | `pnpm verify` | — | Lint, typecheck, and test for every project |
 | `pnpm build` | — | `dist/apps/<name>/index.js` for every plugin |
 
