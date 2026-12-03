@@ -1,0 +1,74 @@
+{
+  "name": "oscd-subscriber-databinding",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/oscd-subscriber-databinding/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "command": "eslint apps/oscd-subscriber-databinding/**/*.{ts,spec.ts}"
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx tsc -p tsconfig.app.json --noEmit",
+        "cwd": "apps/oscd-subscriber-databinding"
+      }
+    },
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/oscd-subscriber-databinding"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "oscd-subscriber-databinding:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "oscd-subscriber-databinding:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "oscd-subscriber-databinding:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "oscd-subscriber-databinding:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "oscd-subscriber-databinding:build:development"
+        },
+        "production": {
+          "buildTarget": "oscd-subscriber-databinding:build:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "reportsDirectory": "../../coverage/apps/oscd-subscriber-databinding"
+      }
+    }
+  }
+}
