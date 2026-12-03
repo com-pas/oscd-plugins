@@ -160,16 +160,25 @@ export default class OscdEditorSubscriberDatabinding extends ScopedElementsMixin
     /*
      * LitElement defaults :host to display: inline, which collapses the
      * plugin to 0 layout height when OpenSCD/CoMPAS embeds it in a flex
-     * container. Force a block-level, full-height host so the plugin fills
-     * the OpenSCD plugin slot the same way in dev and in production.
+     * container. Fill the plugin slot and let the lists take the space
+     * under the header, so a left navigation can shrink that area.
      */
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
       width: 100%;
       height: 100%;
       min-height: 0;
       box-sizing: border-box;
       font-family: var(--oscd-plugin-internal-text-font);
+    }
+
+    :host > div {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
     }
 
     * {
@@ -187,6 +196,7 @@ export default class OscdEditorSubscriberDatabinding extends ScopedElementsMixin
 
     .header {
       display: flex;
+      flex-shrink: 0;
       align-items: flex-start;
       gap: 16px;
       padding: 8px 12px;
@@ -270,8 +280,10 @@ export default class OscdEditorSubscriberDatabinding extends ScopedElementsMixin
 
     .container {
       display: flex;
-      padding: 8px 6px 16px;
-      height: calc(100vh - 136px);
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      padding: 8px 6px 8px;
       gap: 12px;
       background-color: var(--md-sys-color-surface);
     }
@@ -280,6 +292,7 @@ export default class OscdEditorSubscriberDatabinding extends ScopedElementsMixin
       flex: 1 1 0;
       width: 100%;
       min-width: 0;
+      min-height: 0;
       height: 100%;
       overflow-y: auto;
     }
@@ -287,12 +300,10 @@ export default class OscdEditorSubscriberDatabinding extends ScopedElementsMixin
     @media (max-width: 900px) {
       .container {
         flex-direction: column;
-        height: auto;
       }
 
       .column {
         width: 100%;
-        min-height: 24rem;
       }
     }
   `,
