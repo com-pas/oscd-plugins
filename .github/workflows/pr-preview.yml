@@ -1,0 +1,98 @@
+name: Deploy PR previews
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+    branches:
+      - main
+
+jobs:
+  deploy-preview:
+    # Fork PRs get a read-only GITHUB_TOKEN and cannot deploy previews.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Same group as the snapshot deploy in main.yml, so gh-pages pushes queue.
+    concurrency:
+      group: plugin-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      pages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        if: github.event.action != 'closed'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.20.0
+
+      - name: Setup Node.js
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        if: github.event.action != 'closed'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build project
+        if: github.event.action != 'closed'
+        run: pnpm run build
+
+      - name: List plugin bundles
+        if: github.event.action != 'closed'
+        id: links
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          found=false
+          {
+            echo 'body<<EOF'
+            for app in dist/apps/*; do
+              [ -f "$app/index.js" ] || continue
+              found=true
+              name=$(basename "$app")
+              echo "https://${OWNER}.github.io/${REPO}/pr-preview/pr-${PR_NUMBER}/${name}/index.js"
+            done
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+          if [ "$found" = false ]; then
+            echo "No plugin index.js found in dist/apps." >&2
+            exit 1
+          fi
+
+      - name: Deploy preview
+        id: preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: dist/apps
+          umbrella-dir: pr-preview
+          action: ${{ github.event.action == 'closed' && 'remove' || 'deploy' }}
+          comment: false
+          wait-for-pages-deployment: true
+
+      - name: Comment preview links
+        if: github.event.action != 'closed'
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          message: ${{ steps.links.outputs.body }}
+
+      - name: Comment preview removed
+        if: github.event.action == 'closed'
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          message: Preview removed.
