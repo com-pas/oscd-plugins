@@ -9,7 +9,7 @@ This repository holds those plugins.
 | Plugin | Changelog | Snapshot | Description |
 | --- | --- | --- | --- |
 | [Publisher](apps/oscd-publisher/README.md) | [Changelog](apps/oscd-publisher/CHANGELOG.md) | [index.js](https://com-pas.github.io/oscd-plugins/compas/plugins/oscd-publisher/snapshot/index.js) | Publisher edits Data Sets, Reports, GOOSE, and Sampled Values in an SCL file. |
-| [Subscriber Data Binding](apps/oscd-subscriber-databinding/README.md) | [Changelog](apps/oscd-subscriber-databinding/CHANGELOG.md) | | Subscriber Data Binding edits ExtRef entries for GOOSE, Sampled Values, and Reports in an SCL file. |
+| [Subscriber Data Binding](apps/oscd-subscriber-databinding/README.md) | [Changelog](apps/oscd-subscriber-databinding/CHANGELOG.md) | [index.js](https://com-pas.github.io/oscd-plugins/compas/plugins/oscd-subscriber-databinding/snapshot/index.js) | Subscriber Data Binding edits ExtRef entries for GOOSE, Sampled Values, and Reports in an SCL file. |
 
 ## Further reading
 

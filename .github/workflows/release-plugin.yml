@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - oscd-publisher
+          - oscd-subscriber-databinding
       RELEASE_TYPE:
         description: 'Release type: MAJOR, MINOR, or PATCH'
         required: false
