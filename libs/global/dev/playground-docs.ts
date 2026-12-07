@@ -2,6 +2,13 @@ import sampleIeds from './files/sample-ieds.scd?raw';
 import newProject1 from './files/new-project-1.scd?raw';
 import newProject2 from './files/new-project-2.scd?raw';
 import newProject21 from './files/new-project-2.1.scd?raw';
+import subscriberDataBindingGoose from './files/subscriber-data-binding-goose.scd?raw';
+import subscriberDataBindingGooseWithDesc from './files/subscriber-data-binding-goose-with-desc.scd?raw';
+import subscriberDataBindingReport2 from './files/subscriber-data-binding-report-2.scd?raw';
+import subscriberDataBindingReport221 from './files/subscriber-data-binding-report-2_2.1.scd?raw';
+import subscriberDataBindingSmv from './files/subscriber-data-binding-smv.scd?raw';
+import subscriberDataBindingSmv2 from './files/subscriber-data-binding-smv-2.scd?raw';
+import subscriberDataBindingSmvWithDesc from './files/subscriber-data-binding-smv-with-desc.scd?raw';
 import publisherDatasetCopyTest from './files/publisher-dataset_copy-test.scd?raw';
 import publisherGoose from './files/publisher-goose.scd?raw';
 import publisherGoose2 from './files/publisher-goose-2.scd?raw';
@@ -37,6 +44,17 @@ export const PLAYGROUND_DOCS = {
   'new-project-1.scd': raw(newProject1),
   'new-project-2.scd': raw(newProject2),
   'new-project-2.1.scd': raw(newProject21),
+  'subscriber-data-binding-goose.scd': raw(subscriberDataBindingGoose),
+  'subscriber-data-binding-goose-with-desc.scd': raw(
+    subscriberDataBindingGooseWithDesc,
+  ),
+  'subscriber-data-binding-report-2.scd': raw(subscriberDataBindingReport2),
+  'subscriber-data-binding-report-2_2.1.scd': raw(subscriberDataBindingReport221),
+  'subscriber-data-binding-smv.scd': raw(subscriberDataBindingSmv),
+  'subscriber-data-binding-smv-2.scd': raw(subscriberDataBindingSmv2),
+  'subscriber-data-binding-smv-with-desc.scd': raw(
+    subscriberDataBindingSmvWithDesc,
+  ),
   'publisher-dataset_copy-test.scd': raw(publisherDatasetCopyTest),
   'publisher-goose.scd': raw(publisherGoose),
   'publisher-goose-2.scd': raw(publisherGoose2),

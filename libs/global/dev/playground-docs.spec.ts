@@ -115,4 +115,56 @@ describe('playground docs', () => {
       }
     }
   });
+
+  it('declares subscriber-data-binding-report-2_2.1.scd as SCL 2007B4', () => {
+    const doc = parsePlaygroundDocument(
+      'subscriber-data-binding-report-2_2.1.scd',
+    );
+    const scl = doc.documentElement;
+    expect(scl.getAttribute('version')).toBe('2007');
+    expect(scl.getAttribute('revision')).toBe('B');
+    expect(scl.getAttribute('release')).toBe('4');
+  });
+
+  it('parses each subscriber data binding playground file as a single SCL', () => {
+    const names = Object.keys(PLAYGROUND_DOCS).filter((name) =>
+      name.startsWith('subscriber-data-binding-'),
+    );
+    expect(names).toEqual([
+      'subscriber-data-binding-goose.scd',
+      'subscriber-data-binding-goose-with-desc.scd',
+      'subscriber-data-binding-report-2.scd',
+      'subscriber-data-binding-report-2_2.1.scd',
+      'subscriber-data-binding-smv.scd',
+      'subscriber-data-binding-smv-2.scd',
+      'subscriber-data-binding-smv-with-desc.scd',
+    ]);
+    for (const name of names) {
+      const doc = parsePlaygroundDocument(name);
+      expect(doc.querySelector('parsererror'), name).toBeNull();
+      expect(doc.documentElement.localName, name).toBe('SCL');
+    }
+  });
+
+  it('gives every subscriber data binding IED room to add an FCDA', () => {
+    const names = Object.keys(PLAYGROUND_DOCS).filter((name) =>
+      name.startsWith('subscriber-data-binding-'),
+    );
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) {
+      const doc = parsePlaygroundDocument(name);
+      const ieds = [...doc.querySelectorAll('IED')];
+      expect(ieds.length, name).toBeGreaterThan(0);
+      for (const ied of ieds) {
+        const maxAttributes = Number(
+          ied.querySelector('ConfDataSet')?.getAttribute('maxAttributes'),
+        );
+        const fcdaCount = ied.querySelectorAll('FCDA').length;
+        expect(
+          maxAttributes,
+          `${name} ${ied.getAttribute('name')}`,
+        ).toBeGreaterThan(fcdaCount);
+      }
+    }
+  });
 });
