@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+## [1.0.0](https://github.com/com-pas/oscd-plugins/releases/tag/oscd-publisher-1.0.0) (2026-11-23)
+
 The first release is a fork of the old Publisher from https://github.com/com-pas/oscd-publisher 
 
 ### Changed

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [1.0.0](https://github.com/com-pas/oscd-plugins/releases/tag/oscd-subscriber-databinding-1.0.0) (2026-12-07)
+
 * Keep Report binding. Upstream removed it in v0.0.6.
 * Include the v0.0.6 Inputs reuse fix (19ab987).
 * Align UI libraries and colors with v0.0.7. Map `--md-sys-color-*` from `--oscd-plugin-internal-*`.
