@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+## [1.0.1](https://github.com/com-pas/oscd-plugins/releases/tag/oscd-publisher-1.0.1) (2026-12-09)
+
 ### Changed
 
-* The copy tooltip shows only the first reason a data set cannot be copied
+* The copy tooltip shows only the first reason a data set cannot be copied ([#2](https://github.com/com-pas/oscd-plugins/issues/2))
 
 ## [1.0.0](https://github.com/com-pas/oscd-plugins/releases/tag/oscd-publisher-1.0.0) (2026-11-23)
 
