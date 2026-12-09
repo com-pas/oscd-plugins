@@ -27946,15 +27946,13 @@ function Wl(A, I) {
   return pl(A, I) === null;
 }
 function yl(A, I, C) {
-  const g = [], i = hn(A, I);
-  i && g.push(i);
-  for (const o of C) {
-    const l = pl(o, A);
-    l && g.push(`${Fn(o)}: ${l}`);
+  const g = hn(A, I);
+  if (g) return g;
+  for (const i of C) {
+    const e = pl(i, A);
+    if (e) return `${Fn(i)}: ${e}`;
   }
-  if (g.length === 0) return "";
-  const e = g.length - 1;
-  return e === 0 ? g[0] : `${g[0]}. ${e} more.`;
+  return "";
 }
 function qI(A) {
   if (!A.parentElement) return "";
