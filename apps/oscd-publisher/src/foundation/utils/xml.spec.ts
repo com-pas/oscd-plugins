@@ -252,7 +252,7 @@ describe('Xml utility', () => {
       );
     });
 
-    it('names the first failing signal and counts the rest', () => {
+    it('names the first failing signal', () => {
       const dataSet = lln0Doc.querySelector('DataSet[name="reviewLln0"]')!;
       const title = copyIncompatibilityTitle(
         ied('OK'),
@@ -265,7 +265,7 @@ describe('Xml utility', () => {
         Array.from(dataSet.querySelectorAll('FCDA')),
       );
       expect(title).toBe(
-        'ldInst1/LLN0.Beh.q: Functional constraint MX does not match. 1 more.',
+        'ldInst1/LLN0.Beh.q: Functional constraint MX does not match',
       );
     });
 

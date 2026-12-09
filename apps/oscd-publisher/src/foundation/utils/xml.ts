@@ -272,21 +272,17 @@ export function isFCDACompatibleWithIED(fcda: Element, ied: Element): boolean {
   return fcdaCopyMismatch(fcda, ied) === null;
 }
 
-/** First structure failure, then how many further failures there are. */
+/** First reason a data set cannot be copied onto this IED. */
 export function copyIncompatibilityTitle(
   ied: Element,
   host: CopyHost,
   fcdas: readonly Element[],
 ): string {
-  const failures: string[] = [];
   const hostReason = copyHostMismatch(ied, host);
-  if (hostReason) failures.push(hostReason);
+  if (hostReason) return hostReason;
   for (const fcda of fcdas) {
     const reason = fcdaCopyMismatch(fcda, ied);
-    if (reason) failures.push(`${fcdaReference(fcda)}: ${reason}`);
+    if (reason) return `${fcdaReference(fcda)}: ${reason}`;
   }
-  if (failures.length === 0) return '';
-  const more = failures.length - 1;
-  if (more === 0) return failures[0];
-  return `${failures[0]}. ${more} more.`;
+  return '';
 }
