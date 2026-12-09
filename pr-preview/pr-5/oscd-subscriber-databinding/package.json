@@ -1,7 +1,0 @@
-{
-  "name": "oscd-subscriber-databinding",
-  "version": "0.0.1",
-  "type": "module",
-  "description": "OpenSCD editor plugin for GOOSE, Sampled Values, and Report subscriber data binding with IEC 61850 SCL files.",
-  "license": "Apache-2.0"
-}
