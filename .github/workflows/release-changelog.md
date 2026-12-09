@@ -35,6 +35,7 @@ permissions:
   pull-requests: read
   copilot-requests: write
 engine: copilot
+model: gpt-5.6-luna
 model-routing: false
 strict: true
 concurrency:
