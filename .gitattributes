@@ -2,5 +2,3 @@
 *.woff binary
 *.woff2 binary
 *.ttf binary
-
-.github/workflows/*.lock.yml linguist-generated=true
