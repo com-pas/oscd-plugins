@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+// eslint-disable-next-line @nx/enforce-module-boundaries -- build-only copy step; not the production plugin entry
+import { copyPluginPackageFiles } from '../../libs/global/vite/copy-plugin-package-files';
 
 /**
  * `@openscd/scl-lib` fetches `../foundation/nsd.json` via `new URL('../foundation/nsd.json', import.meta.url)`.
@@ -72,7 +74,7 @@ export default defineConfig(() => {
       host: 'localhost',
     },
 
-    plugins: [serveSclLibNsdJson(), nxViteTsPaths()],
+    plugins: [serveSclLibNsdJson(), nxViteTsPaths(), copyPluginPackageFiles()],
 
     resolve: {
       // Nested Lit 2 vs Lit 3 across transitive deps (older MWC, older

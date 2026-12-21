@@ -1,0 +1,106 @@
+name: Publish Plugin to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      PLUGIN_NAME:
+        description: 'Name of the plugin to publish (e.g., oscd-publisher, oscd-subscriber-databinding)'
+        required: true
+        type: choice
+        options:
+          - oscd-publisher
+          - oscd-subscriber-databinding
+      VERSION:
+        description: 'Released version to publish to npm (e.g., 1.0.1)'
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: plugin-publication
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Require the main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Publish only runs from main, got ${{ github.ref }}." >&2
+          exit 1
+
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+
+      - name: Set up Node.js for npm publish
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Validate the release folder
+        id: validate
+        run: |
+          set -euo pipefail
+          if ! [[ "$PLUGIN_NAME" =~ ^[a-z0-9-]+$ ]]; then
+            echo "Unsupported plugin: $PLUGIN_NAME" >&2
+            exit 1
+          fi
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version format: $VERSION" >&2
+            exit 1
+          fi
+          release_dir="compas/plugins/${PLUGIN_NAME}/${VERSION}"
+          if [ ! -d "$release_dir" ]; then
+            echo "Release folder ${release_dir} is missing. Nothing is published." >&2
+            exit 1
+          fi
+          if [ ! -f "$release_dir/package.json" ] || [ ! -f "$release_dir/index.js" ]; then
+            echo "Release folder ${release_dir} is incomplete. Nothing is published." >&2
+            exit 1
+          fi
+          package_name="@compas-oscd-plugins/${PLUGIN_NAME}"
+          node -e '
+            const fs = require("fs");
+            const [file, expectedName, expectedVersion] = process.argv.slice(1);
+            const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (pkg.name !== expectedName) {
+              console.error(`package.json name ${pkg.name} does not match ${expectedName}.`);
+              process.exit(1);
+            }
+            if (pkg.version !== expectedVersion) {
+              console.error(`package.json version ${pkg.version} does not match ${expectedVersion}.`);
+              process.exit(1);
+            }
+          ' "$release_dir/package.json" "$package_name" "$VERSION"
+          echo "RELEASE_DIR=${release_dir}" >> "$GITHUB_OUTPUT"
+          echo "PACKAGE_NAME=${package_name}" >> "$GITHUB_OUTPUT"
+        env:
+          PLUGIN_NAME: ${{ inputs.PLUGIN_NAME }}
+          VERSION: ${{ inputs.VERSION }}
+
+      - name: Check whether the version is already published
+        id: check_published
+        run: |
+          set -euo pipefail
+          if npm view "${PACKAGE_NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "ALREADY_PUBLISHED=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::${PACKAGE_NAME}@${VERSION} is already published on npm. Nothing to publish."
+          else
+            echo "ALREADY_PUBLISHED=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          PACKAGE_NAME: ${{ steps.validate.outputs.PACKAGE_NAME }}
+          VERSION: ${{ inputs.VERSION }}
+
+      - name: Stage for npm
+        if: steps.check_published.outputs.ALREADY_PUBLISHED != 'true'
+        working-directory: ${{ steps.validate.outputs.RELEASE_DIR }}
+        run: npm stage publish

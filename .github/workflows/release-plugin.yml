@@ -19,6 +19,11 @@ on:
           - MAJOR
           - PATCH
         default: 'MINOR'
+      PUBLISH_TO_NPM:
+        description: 'Also publish the new version to npm'
+        required: false
+        type: boolean
+        default: true
 
 jobs:
   release:
@@ -29,6 +34,8 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+    outputs:
+      new_version: ${{ steps.calculate_new_version.outputs.NEW_RELEASE_VERSION }}
 
     steps:
       - name: Checkout gh-pages branch
@@ -244,3 +251,33 @@ jobs:
           NEW_RELEASE_VERSION: ${{ steps.calculate_new_version.outputs.NEW_RELEASE_VERSION }}
           RELEASE_TAG: ${{ steps.calculate_new_version.outputs.RELEASE_TAG }}
           SNAPSHOT_SHA: ${{ steps.preflight.outputs.SNAPSHOT_SHA }}
+
+  npm-publish:
+    needs: release
+    if: needs.release.result == 'success' && inputs.PUBLISH_TO_NPM
+    runs-on: ubuntu-latest
+    # The tag and gh-pages publish already succeeded. A failed dispatch must not fail this workflow.
+    continue-on-error: true
+    permissions:
+      actions: write
+
+    steps:
+      - name: Dispatch npm publish
+        env:
+          PLUGIN_NAME: ${{ inputs.PLUGIN_NAME_TO_RELEASE }}
+          NEW_VERSION: ${{ needs.release.outputs.new_version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$PLUGIN_NAME" =~ ^[a-z0-9-]+$ ]]; then
+            echo "Unsupported plugin: $PLUGIN_NAME" >&2
+            exit 1
+          fi
+          if ! [[ "$NEW_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Missing release version." >&2
+            exit 1
+          fi
+          gh workflow run publish-plugin.yml \
+            --ref main \
+            -f "PLUGIN_NAME=${PLUGIN_NAME}" \
+            -f "VERSION=${NEW_VERSION}"

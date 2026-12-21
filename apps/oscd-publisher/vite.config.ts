@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+// eslint-disable-next-line @nx/enforce-module-boundaries -- build-only copy step; not the production plugin entry
+import { copyPluginPackageFiles } from '../../libs/global/vite/copy-plugin-package-files';
 
 const sclLibNsdJson = path.resolve(
   __dirname,
@@ -90,6 +92,7 @@ export default defineConfig(() => {
       serveSclLibNsdJson(),
       resolveExtensionlessJs(),
       nxViteTsPaths(),
+      copyPluginPackageFiles(),
     ],
 
     resolve: {

@@ -108,3 +108,42 @@ pnpm start
 Open http://localhost:8080 and register the plugin with `http://localhost:4301/index.js`. That URL is the production bundle. Do not point the host at the playground `main.ts`.
 
 Lit editor specs (`*-editor.spec.ts`) are skipped under Node. jsdom and happy-dom have no Material Web `ElementInternals`. Utility `*.spec.ts` files run under Vitest.
+
+---
+
+## Release a plugin
+
+On GitHub: **Actions → Release Plugin → Run workflow** (branch `main`).
+
+Pick the plugin and `PATCH`, `MINOR`, or `MAJOR` (`MINOR` is the default). The workflow copies the current snapshot to `compas/plugins/<plugin>/<version>` on `gh-pages` and tags `<plugin>-<version>`.
+
+**Also publish the new version to npm** is checked by default. Clear it when that plugin has no trusted publisher yet.
+
+### Publish to npm
+
+**Publish Plugin to npm** stages one existing release folder. **Release Plugin** starts it when the checkbox is on. Run it yourself, with the same plugin and version, when that run failed.
+
+A version that is already on npm ends green with a warning. Nothing is uploaded again.
+
+The snapshot folder stays at version `0.0.0`. Never publish that folder.
+
+Release folders published before this npm metadata have no `package.json`. Publish the next release, not an older folder.
+
+#### Staged publish
+
+The workflow runs `npm stage publish`. The version is not installable yet. npm scans it first (often a few minutes; refresh the page). Then open **Staged Packages** on npmjs.com and **Approve** with 2FA. The same step is `npm stage approve <stage-id>`.
+
+#### Trusted publishing
+
+GitHub Actions authenticates with OpenID Connect. There is no `NPM_TOKEN`. The trust is the workflow file, not a person.
+
+For a **new** plugin, add its name to the `options` lists in `release-plugin.yml` and `publish-plugin.yml`, then:
+
+1. Run **Release Plugin** and clear **Also publish the new version to npm**. The publish run fails until the trusted publisher exists. The `gh-pages` release is still there.
+2. Update your local `gh-pages` branch. In `compas/plugins/<plugin>/<version>` run `npm login` and `npm publish`, and enter the one-time password. The package now exists.
+3. On npmjs.com open that package → **Settings → Trusted publishing → GitHub Actions** and choose **Set up connection**:
+   - Organization: `com-pas`
+   - Repository: `oscd-plugins`
+   - Workflow filename: `publish-plugin.yml`
+   - Leave **Environment** empty.
+4. Later releases with the checkbox on stage themselves. Approve each one under **Staged Packages**. If staging fails, run **Publish Plugin to npm** with that plugin and version.
