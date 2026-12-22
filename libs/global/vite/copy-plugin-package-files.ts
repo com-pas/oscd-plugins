@@ -4,10 +4,9 @@ import type { Plugin } from 'vite';
 
 /**
  * Copy the files a published plugin needs beside `index.js`:
- * `package.json`, `README.md`, `NOTICE` when present, `img/` without
- * diagram sources, and the repo `LICENSE`.
- * A missing README, NOTICE, or `img/` is skipped.
- * List `img` in `package.json` `files` when that folder exists.
+ * `README.md`, `NOTICE` when present, and the repo `LICENSE`.
+ * `package.json` is copied by `nxViteTsPaths`, not here.
+ * A missing README or NOTICE is skipped.
  * `main.yml` publishes the whole `dist/apps/<plugin>` folder as the snapshot.
  */
 export function copyPluginPackageFiles(): Plugin {
@@ -22,17 +21,8 @@ export function copyPluginPackageFiles(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     writeBundle() {
-      copyRequired(path.join(appRoot, 'package.json'), path.join(outDir, 'package.json'));
       copyIfExists(path.join(appRoot, 'README.md'), path.join(outDir, 'README.md'));
       copyIfExists(path.join(appRoot, 'NOTICE'), path.join(outDir, 'NOTICE'));
-
-      const imgDir = path.join(appRoot, 'img');
-      if (existsSync(imgDir)) {
-        cpSync(imgDir, path.join(outDir, 'img'), {
-          recursive: true,
-          filter: (source) => path.extname(source) !== '.drawio',
-        });
-      }
 
       // Apps live in apps/<plugin>, so the shared license is two levels up.
       copyRequired(
