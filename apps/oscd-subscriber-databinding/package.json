@@ -1,7 +1,37 @@
 {
-  "name": "oscd-subscriber-databinding",
-  "version": "0.0.1",
-  "type": "module",
+  "name": "@compas-oscd/oscd-subscriber-databinding",
+  "version": "0.0.0",
   "description": "OpenSCD editor plugin for GOOSE, Sampled Values, and Report subscriber data binding with IEC 61850 SCL files.",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "openscd",
+    "compas",
+    "plugin",
+    "subscriber"
+  ],
+  "author": {
+    "name": "LF Energy",
+    "url": "https://lfenergy.org/projects/compas/"
+  },
+  "homepage": "https://github.com/com-pas/oscd-plugins",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/com-pas/oscd-plugins.git",
+    "directory": "apps/oscd-subscriber-databinding"
+  },
+  "bugs": {
+    "url": "https://github.com/com-pas/oscd-plugins/issues"
+  }
 }

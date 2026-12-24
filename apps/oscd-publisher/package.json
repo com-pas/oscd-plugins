@@ -1,6 +1,37 @@
 {
-  "name": "oscd-publisher",
-  "version": "0.0.1",
+  "name": "@compas-oscd/oscd-publisher",
+  "version": "0.0.0",
+  "description": "Publisher edits IEC 61850 SCL Data Sets, Reports, GOOSE, and Sampled Values inside OpenSCD and CoMPAS.",
   "license": "Apache-2.0",
-  "type": "module"
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "openscd",
+    "compas",
+    "plugin",
+    "publisher"
+  ],
+  "author": {
+    "name": "LF Energy",
+    "url": "https://lfenergy.org/projects/compas/"
+  },
+  "homepage": "https://github.com/com-pas/oscd-plugins",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/com-pas/oscd-plugins.git",
+    "directory": "apps/oscd-publisher"
+  },
+  "bugs": {
+    "url": "https://github.com/com-pas/oscd-plugins/issues"
+  }
 }
