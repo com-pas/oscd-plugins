@@ -1,5 +1,5 @@
 {
-  "name": "@compas-oscd-plugins/oscd-subscriber-databinding",
+  "name": "@compas-oscd/oscd-subscriber-databinding",
   "version": "0.0.0",
   "description": "OpenSCD editor plugin for GOOSE, Sampled Values, and Report subscriber data binding with IEC 61850 SCL files.",
   "license": "Apache-2.0",
