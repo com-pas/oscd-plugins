@@ -66,7 +66,7 @@ jobs:
             echo "Release folder ${release_dir} is incomplete. Nothing is published." >&2
             exit 1
           fi
-          package_name="@compas-oscd-plugins/${PLUGIN_NAME}"
+          package_name="@compas-oscd/${PLUGIN_NAME}"
           node -e '
             const fs = require("fs");
             const [file, expectedName, expectedVersion] = process.argv.slice(1);
