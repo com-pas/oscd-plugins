@@ -1,0 +1,24 @@
+{
+  "name": "@compas-oscd/demo-material-symbols",
+  "version": "0.0.0",
+  "description": "Browse Material Symbols and copy a data URL for an OpenSCD plugin icon.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "files": ["index.js", "material-symbols.js"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/com-pas/oscd-plugins.git",
+    "directory": "apps/demo-material-symbols"
+  },
+  "homepage": "https://github.com/com-pas/oscd-plugins/tree/main/apps/demo-material-symbols#readme",
+  "bugs": {
+    "url": "https://github.com/com-pas/oscd-plugins/issues"
+  },
+  "author": "BearingPoint",
+  "keywords": ["openscd", "compas", "oscd-plugin", "material-symbols"]
+}
