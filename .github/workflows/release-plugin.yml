@@ -10,6 +10,7 @@ on:
         options:
           - oscd-publisher
           - oscd-subscriber-databinding
+          - demo-material-symbols
       RELEASE_TYPE:
         description: 'Release type: MAJOR, MINOR, or PATCH'
         required: false
