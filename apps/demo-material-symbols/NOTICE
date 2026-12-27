@@ -1,0 +1,9 @@
+demo-material-symbols
+Copyright 2026 BearingPoint
+
+Material Symbols icon data comes from @iconify-json/material-symbols,
+Apache License 2.0.
+https://github.com/google/material-design-icons/blob/master/LICENSE
+
+@iconify/utils is MIT licensed.
+DOMPurify is Apache-2.0 and MPL-2.0.
